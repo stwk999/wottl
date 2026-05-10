@@ -1,0 +1,369 @@
+/* Existing Footer Styles */
+.footerContainer {
+    position: relative;
+    width: 100%;
+}
+
+.waveWrapper {
+    position: absolute;
+    top: -300px;
+    left: 0;
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+}
+
+.wave1, .wave2, .wave3, .wave4 {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 300px;
+    background-repeat: repeat-x;
+    margin-bottom: -15px;
+}
+
+.wave1 {
+    background: url(../../../../public/NewWave/Wave4.png);
+    animation: animate 2s linear infinite;
+    background-size: 1000px 300px;
+    z-index: 998;
+    animation-delay: -4s;
+    bottom: -80px;
+}
+
+.wave2 {
+    background: url(../../../../public/NewWave/Wave3.png);
+    animation: animate 3s linear infinite;
+    background-size: 1000px 300px;
+    z-index: 997;
+    animation-delay: -6s;
+    bottom: 1px;
+}
+
+.wave3 {
+    background: url(../../../../public/NewWave/Wave2.png);
+    animation: animate 4s linear infinite;
+    background-size: 1000px 300px;
+    z-index: 996;
+    animation-delay: -8s;
+    bottom: 60px;
+}
+
+.wave4 {
+    background: url(../../../../public/NewWave/Wave1.png);
+    animation: animate 5s linear infinite;
+    background-size: 1000px 300px;
+    z-index: 995;
+    animation-delay: -10s;
+    bottom: 120px;
+}
+
+@keyframes animate {
+    0% {
+        background-position-x: 0;
+    }
+    100% {
+        background-position: 1000px;
+    }
+}
+
+.footer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(
+        to bottom,
+        #101B1A 30%,
+        #101B1A 50%,
+        #101B1A 70%,
+        #101B1A 70%
+    );
+    color: white;
+    text-align: center;
+    font-family: 'Gabarito', sans-serif;
+    padding: 80px 50px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.topSection {
+    position: relative;
+    padding: 40px 0;
+    width: 100%;
+}
+
+.scheduleButton {
+    margin-top: 20px;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 30px;
+    font-size: 18px;
+    color: #0a1619;
+    background-color: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    position: relative;
+    z-index: 1500 !important;
+}
+
+.scheduleButton:hover {
+    background-color: #4addac;
+}
+
+.footerSections {
+    margin-top: 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1550px;
+    box-sizing: border-box;
+}
+
+/* Logo and Branding */
+.logoContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.logoText {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: white;
+    margin-top: 10px;
+}
+
+.footerBranding {
+    text-align: left;
+    flex: 1;
+    min-width: 250px;
+    margin-bottom: 40px;
+}
+
+.footerBranding .logo {
+    margin-top: 30px;
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+/* Social Icons */
+.socialIcons {
+    display: flex;
+    justify-content: flex-start;
+    gap: 15px;
+}
+
+.icon {
+    width: 40px;
+    height: 40px;
+    transition: transform 0.3s ease;
+}
+
+.icon:hover {
+    transform: scale(1.1);
+}
+
+/* Footer Links */
+.footerLinks {
+    text-align: center;
+    flex: 1;
+    min-width: 250px;
+    margin-bottom: 40px;
+}
+
+.footerContact {
+    text-align: right;
+    flex: 1;
+    min-width: 250px;
+    margin-bottom: 40px;
+}
+
+.footerLinks h4, .footerContact h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    color: #777777;
+}
+
+.footerLinks ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footerLinks li, .footerContact p {
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: #e0e0e0;
+}
+
+.copyright {
+    margin-top: 50px;
+    font-size: 14px;
+    color: #aaaaaa;
+}
+/* ✅ Responsive Styles for Mobile Devices */
+@media (max-width: 768px) {
+    .footer {
+        padding: 50px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-start;
+        position: relative; /* Ensure absolute elements position relative to footer */
+    }
+
+    .footerSections {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 0px;
+        margin-bottom: 80px; /* Extra space for the logo at the bottom */
+    }
+
+    .footerLinks, .footerContact {
+        text-align: left;
+        width: 100%;
+        padding: 20px;
+    }
+
+    /* ✅ Position Logo at Bottom-Left */
+    .footerBranding {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px; /* Space between logo and text */
+    }
+
+    .footerBranding .logo {
+        font-size: 2rem; /* Adjust size for better fit */
+        margin: 0;
+    }
+
+    .logoContainer img {
+        width: 40px; /* Resize logo image */
+        height: auto;
+    }
+
+    /* ✅ Position Social Icons at Bottom-Right */
+    .socialIcons {
+        position: absolute;
+        bottom: 55px;
+        right: -120px;
+        display: flex;
+        gap: 15px;
+    }
+
+    .icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    /* Button Adjustments */
+    .scheduleButton {
+        padding: 12px 30px;
+        font-size: 16px;
+        width: 90%;
+        max-width: 300px;
+        align-self: center;
+    }
+
+    .copyright {
+        margin-top: 30px;
+        font-size: 12px;
+        text-align: center;
+        width: 100%;
+    }
+}
+
+/* ✅ Responsive Styles for Smaller Mobile Devices */
+@media (max-width: 480px) {
+    .footer {
+        padding: 40px 10px;
+    }
+
+    .topSection {
+        padding: 20px 0;
+    }
+
+    .scheduleButton {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    .footerBranding .logo {
+        font-size: 1.8rem; /* Smaller font for tiny screens */
+    }
+
+    .logoContainer img {
+        width: 35px; /* Smaller logo for compact view */
+    }
+
+    .socialIcons {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .copyright {
+        font-size: 11px;
+    }
+}
+/* Default Logo Styles */
+.logoImage.desktopLogo {
+    display: block;  /* Display white logo on desktop */
+}
+
+.logoImage.mobileLogo {
+    display: none;   /* Hide mobile logo by default */
+}
+
+/* ✅ Responsive Styles for Mobile Devices */
+@media (max-width: 768px) {
+    .logoImage.desktopLogo {
+        display: none;   /* Hide white logo on mobile */
+    }
+
+    .logoImage.mobileLogo {
+        display: block;  /* Show blue-green logo on mobile */
+        width: 150px;
+        height: auto;
+        margin-bottom: 35px;
+    }
+}
+
+/* ✅ Responsive Styles for Smaller Mobile Devices */
+@media (max-width: 480px) {
+    .logoImage.mobileLogo {
+        width: 150px;  /* Slightly smaller for compact view */
+        margin-bottom: 35px
+    }
+}
+
+/* Default: Visible on Desktop */
+.logoText {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: white;
+    margin-top: 10px;
+    display: block;  /* Ensure it's visible by default */
+}
+
+/* Hide on Mobile and Tablet (max-width: 768px) */
+@media (max-width: 768px) {
+    .logoText {
+        display: none;  /* Hides the text on mobile and tablet */
+    }
+}

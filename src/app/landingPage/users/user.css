@@ -1,0 +1,87 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; 
+  width: 100%;
+  margin-bottom: 250px;
+}
+
+.first, .second {
+  padding-bottom: 100px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.text {
+  padding-top: 100px;
+  color: #CE523A;
+  text-align: center;
+  width: 100%;
+}
+
+.text p {
+  font-size: 2rem;
+}
+
+/* 
+   The logos share 90% width, spaced evenly, so they aren't jammed.
+*/
+.client-logo-section-parent{
+  display: flex;
+}
+.client-logo-section {
+  display: flex;
+  column-gap: 10rem;
+}
+
+.client-logo-section img {
+  max-width: 10%;
+  height: auto;
+}
+
+/* The wavy line section */
+.wavyline {
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+.making-this-work{
+
+}
+
+/* Responsive: handle narrower screens */
+@media (max-width: 768px) {
+  .client-logo-section {
+    flex-wrap: wrap;
+    gap: 30px; /* Some gap for wrapping */
+    justify-content: center; /* center them if they wrap */
+  }
+  .client-logo-section img {
+    max-width: 40%;
+  }
+  .first, .second {
+    padding-bottom: 130px; 
+    margin-top: 80px;
+  }
+  .wavyline {
+    padding-top: 10px; 
+    padding-bottom: 40px; 
+  }
+  .text {
+    padding-top: 100px; 
+  }
+}
+
+@media (max-width: 480px) {
+  .client-logo-section img {
+    max-width: 60%;
+  }
+  .first, .second {
+    padding-bottom: 130px; 
+    margin-top: 60px;
+  }
+}

@@ -1,0 +1,105 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Gabarito font import */
+@font-face {
+  font-family: 'Gabarito';
+  src: url('/fonts/Gabarito-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The main container for the Services page */
+.service-container {
+  width: 100%;
+  margin: 0 auto; /* Center if you wish, or keep as is */
+}
+
+.dark-mode .service-container {
+  background: #121212;
+}
+
+/* The section that holds all the service boxes (and possibly the funnel) */
+.serviceListSection {
+  display: flex;
+  flex-direction: column;
+  row-gap: 37.676vh; /* Large gap for big screens */
+  margin-top: 24.09vh;
+  margin-bottom: 49.29vh;
+  align-items: flex-end;
+  padding-right: 5vw;
+  box-sizing: border-box;
+}
+
+.lockedParagraphServiePage{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 100%;
+    height: 50vh;
+    background: linear-gradient(180deg, #101B1A 0%, #101B1A 35%);
+    margin-top: 2rem;
+}
+
+.funnel-and-services-section{
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 3rem;
+    position: relative; 
+}
+
+/* Responsive Queries */
+@media (max-width: 768px) {
+  .serviceListSection {
+    align-items: center;  /* center them on mobile */
+    row-gap: 3rem;        /* smaller gap on mobile */
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+    padding-right: 0;     /* remove large right padding */
+  }
+}
+
+.lockedParagraphServiePage{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 100%;
+    height: fit-content;
+    background: linear-gradient(180deg, #101B1A 0%, #101B1A 35%);
+    margin-top: 0;
+    }
+
+@media (max-width: 480px) {
+  .serviceListSection {
+    row-gap: 2rem;
+    margin-top: 2rem;
+    margin-bottom: 4rem;
+    height: 1600px;
+
+  }
+  .lockedParagraphServiePage{
+    height: fit-content;
+}
+
+    .funnel-and-services-section{
+        justify-content: center;
+        height: 1700px;
+    }
+    .service-container {
+        width: 100%;
+        margin: 0 auto; /* Center if you wish, or keep as is */
+        overflow-x: hidden; /* Prevent horizontal scroll if waves or images go beyond width */
+      }
+}

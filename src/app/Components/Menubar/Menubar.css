@@ -1,0 +1,415 @@
+@font-face {
+    font-family: 'JOST Semibold';
+    src: url('/fonts/Jost-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+  }
+  
+  .ostSemibold {
+    font-family: 'JOST Semibold', sans-serif;
+  }
+  
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .menubar-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    position: fixed;
+    top: 1rem;
+    z-index: 2000;
+    animation: fadeIn 1s ease-out forwards;
+    transition: transform 0.3s ease-in-out, top 0.3s ease-in-out;
+    transform-origin: top center;
+  }
+  
+  .menubar-container.shrunk {
+    transform: scale(0.7);
+    border-radius: 13px;
+    background: rgba(240, 240, 240, 0.12);
+    backdrop-filter: blur(20px);
+  }
+  
+  .menubar-section {
+    display: flex;
+    /* width: 90.78%; */
+    padding: 24px 80px;
+    border-radius: 13px;
+    align-items: center;
+    justify-content: space-between;
+    height: fit-content;
+    color: inherit;
+    cursor: text;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  .menubar-section.mobile {
+    justify-content: space-between;
+  }
+  
+  .menu-item {
+    font-family: Gabarito, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 21.6px;
+    text-align: center;
+    transition: color 0.3s ease-in-out;
+    cursor: pointer;
+  }
+  
+  .menu-item:hover {
+    color: #0D747B;
+  }
+  
+  /* Menu Section */
+  .menu-section {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 36.55%;
+    column-gap: 1rem;
+  }
+  
+  .book-a-call-button {
+    padding: 14px 24px;
+    background: #0D747B;
+    border-radius: 45.33px;
+    font-weight: bold;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  .book-a-call-button:hover {
+    background: white;
+    color: #0D747B;
+  }
+  
+  .logo-text {
+    color: #000;
+    text-align: center;
+    font-size: 28px;
+    padding-left: 11px;
+    letter-spacing: -0.2px;
+  }
+  
+  /* Dark mode text styling */
+  .dark-text .logo-text,
+  .dark-text .menu-item {
+    color: white !important;
+  }
+  
+  /* Fade-in keyframes */
+  .hidden-logo {
+    width: 13.54vw;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  /* ===== Visibility Helpers ===== */
+  .desktop-only {
+    display: block; /* Show desktop menubar by default */
+  }
+  .mobile-only {
+    display: none;  /* Hide mobile menubar by default */
+  }
+  
+  /* Hide the desktop menubar on screens ≤1024px, show the mobile menubar instead */
+  @media (max-width: 1024px) {
+    .desktop-only {
+      display: none;
+    }
+    .mobile-only {
+      display: block;
+    }
+  }
+
+  @media (max-height: 1080px){
+    .menubar-container{
+        top: 4.1vh;
+    }
+  }
+
+  @media (max-height: 812px){
+    .menubar-container{
+        top: 3vh;
+    }
+  }
+
+  @media (max-height: 768px){
+    .menubar-container{
+        top: 2vh;
+    }
+  }
+  
+  /* ===== Mobile Navigation & Hamburger Styles ===== */
+  
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+  }
+  
+  .hamburger .bar {
+    width: 25px;
+    height: 3px;
+    background-color: #000;
+    margin: 4px 0;
+    transition: 0.4s;
+  }
+
+  .dark-mode .hamburger .bar{
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 4px 0;
+    transition: 0.4s;
+  }
+  
+  /* Slide-in Navigation Overlay */
+  .mobile-nav {
+    /* Instead of display: none, we keep display: flex to allow animation */
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100%;
+    background-color: #fff;
+    z-index: 2500;
+  
+    /* Center items by default */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  
+    /* Slide in from the right: start fully off-screen */
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .dark-mode   .mobile-nav {
+    /* Instead of display: none, we keep display: flex to allow animation */
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100%;
+    background-color: #121212;
+    z-index: 2500;
+  
+    /* Center items by default */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+  
+    /* Slide in from the right: start fully off-screen */
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  /* When open, slide fully into view */
+  .mobile-nav.open {
+    transform: translateX(0);
+  }
+  
+  .mobile-nav-header {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+  }
+  
+  .close-btn {
+    font-size: 2rem;
+    cursor: pointer;
+  }
+  
+  .mobile-menu-items {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5rem;
+  }
+  
+  .mobile-menu-item {
+    font-size: 24px;
+    cursor: pointer;
+  }
+  
+  .mobile-book-a-call-button {
+    padding: 14px 24px;
+    background: #0D747B;
+    border-radius: 45px;
+    font-weight: bold;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+  }
+  
+  .mobile-book-a-call-button:hover {
+    background: white;
+    color: #0D747B;
+  }
+  
+  /* ===== Responsive Design ===== */
+  
+  /* Tablets */
+  @media (max-width: 1024px) {
+    .menubar-section {
+      flex-direction: row;
+      width: 95%;
+      padding: 20px;
+    }
+    .menu-section {
+      width: 100%;
+      flex-direction: column;
+      row-gap: 15px;
+    }
+    .menu-item {
+      font-size: 20px;
+    }
+    .book-a-call-button {
+      width: 80%;
+      text-align: center;
+    }
+    .logo-text {
+      font-size: 32px;
+    }
+  }
+  
+  /* Mobile Devices */
+  @media (max-width: 768px) {
+    .menubar-container {
+      top: 0;
+    }
+    .menubar-section {
+      background: rgba(0, 0, 0, 0);
+    }
+    .menu-section {
+      flex-direction: column;
+      width: 100%;
+      align-items: center;
+    }
+    .menu-item {
+      font-size: 16px;
+      line-height: 20px;
+    }
+    .book-a-call-button {
+      width: 100%;
+      font-size: 16px;
+    }
+    .logo-text {
+      font-size: 28px;
+    }
+  }
+  
+  /* Small Devices (Phones) */
+  @media (max-width: 480px) {
+    .menubar-section {
+      padding: 10px;
+      width: 93%;
+    }
+    .menu-item {
+      font-size: 14px;
+    }
+    .book-a-call-button {
+      font-size: 14px;
+      padding: 10px 20px;
+    }
+    .logo-text {
+      font-size: 30px;
+    }
+    .menubar-container.shrunk {
+        transform: scale(0.95);
+        /* margin: 0 0.5rem 0 0.5rem; */
+        border-radius: 13px;
+        background: rgba(240, 240, 240, 0.12);
+        backdrop-filter: blur(20px);
+      }
+  }
+  
+  /* When the underlying content is dark, make the text light */
+  .dark-text .logo-text,
+  .dark-text .menu-item {
+    color: white !important;
+  }
+  
+  /* === NEW DARK MODE SLIDING TOGGLE (25% bigger) === */
+  .darkModeToggle {
+    /* +25% from original 3rem x 1.5rem => 3.75rem x 1.875rem */
+    width: 3.75rem;
+    height: 1.875rem;
+  
+    /* Border radius also increases by 25%
+       from 0.75rem => ~0.9375rem */
+    border-radius: 0.9375rem;
+  
+    /* Default track color (light mode) */
+    background-color: #fae9b1;
+    position: relative;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: background-color 0.3s ease;
+  }
+  
+  /* The circle that slides inside the toggle */
+  .darkModeToggle .toggle-circle {
+    /* From 1rem => 1.25rem (25% bigger diameter) */
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background-color: #f2c137;
+  
+    /* We also scale the 4px offset by 25% => 5px */
+    position: absolute;
+    top: 5px;
+    left: 5px;
+  
+    /* Smooth transitions for movement and color */
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* The icon inside the circle */
+  .darkModeToggle .toggle-circle img {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+  }
+  
+  /* Dark mode track & circle colors */
+  .darkModeToggle.dark {
+    background-color: #092e40;
+  }
+  
+  .darkModeToggle.dark .toggle-circle {
+    background-color: #25afee;
+    /* Original translate was 1.5rem => now 1.875rem */
+    transform: translateX(1.875rem);
+  }
+  
+  /* Light mode circle - no transform needed */
+  .darkModeToggle.light .toggle-circle {
+    background-color: #f2c137;
+    transform: translateX(0);
+  }
+  

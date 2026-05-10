@@ -1,0 +1,140 @@
+.animatedWaveContainer{
+  position: relative;
+  height: 26%;
+  width: 100%;
+}
+
+.waveWrapper {
+  position: relative;
+  width: 100%;
+  /*
+    The total container height matches the top wave’s offset + 93px:
+    60px offset + 93px wave height = 153px
+  */
+  height: 71.6%;
+}
+
+.firstWave {
+  height: 28.4%;
+  width: 100%;
+  background: #AEE8E4;
+}
+
+/* 
+   All waves are 93px high, repeating horizontally, 
+   stacked at increments of 20px from bottom to top.
+*/
+.wave1,
+.wave2,
+.wave3,
+.wave4 {
+  position: absolute;
+  left: 0;
+  min-width: 100vw;
+  width: 100%;
+  background-repeat: repeat-x;
+  background-size: 100vw 8.61vh; /* for wave1, wave2, wave3 */
+  animation: animate linear infinite;
+  height: 8.61vh; /* typical wave height */
+
+  /* Adjust for your actual wave image sizes/positions if needed */
+}
+
+/* Wave1 (top wave) at bottom:60px */
+.wave1 {
+  bottom: 17.3vh;
+  z-index: 990;
+  background-image: url('../../../../public/NewWave/Wave1.png');
+  animation-duration: 6s;
+  animation-delay: -4s;
+}
+
+/* Wave2 below Wave1, bottom:40px */
+.wave2 {
+  bottom: 12.5vh;
+  z-index: 994;
+  background-image: url('../../../../public/NewWave/Wave2.png');
+  animation-duration: 8s;
+  animation-delay: -6s;
+}
+
+/* Wave3 below Wave2, bottom:20px */
+.wave3 {
+  bottom: 7.22vh;
+  z-index: 996;
+  background-image: url('../../../../public/NewWave/Wave3.png');
+  animation-duration: 10s;
+  animation-delay: -8s;
+}
+
+/* Wave4 (bottom wave) at bottom:0 */
+.wave4 {
+  bottom: -4.1vh;
+  z-index: 998;
+  background-image: url('../../../../public/NewWave/Wave4.png');
+  animation-duration: 12s;
+  animation-delay: -10s;
+
+  /* Since wave4 might be taller, override the height if needed */
+  height: 13.88vh;
+  background-size: 100vw 13.88vh;
+}
+
+/* Horizontal wave scrolling */
+@keyframes animate {
+  0% {
+    background-position-x: 0;
+  }
+  100% {
+    background-position-x: 100vw;
+  }
+}
+
+/* 
+  Floating objects:
+  These are placed between wave1 and wave2 (z-index: 992 or 993)
+  and between wave2 and wave3 (z-index: 995).
+  They bob up/down in sync with the wave speed.
+*/
+
+/* 1) Floating object between Wave1 and Wave2 */
+.floatingObject1 {
+  position: absolute;
+  z-index: 1000; /* Between wave1 (990) and wave2 (994) */
+  bottom: 18.5vh; /* Tweak to place it visually between wave1 and wave2 */
+  left: 60%;      /* Choose desired horizontal position */
+  animation: bob1 6s ease-in-out infinite; /* 6s matches wave1’s duration */
+  transform-origin: bottom; /* Helps with a natural pivot feel */
+}
+
+.floatingObject1 img {
+  width: 40px; /* Adjust as needed */
+  height: auto;
+}
+
+/* 2) Floating object between Wave2 and Wave3 */
+.floatingObject2 {
+  position: absolute;
+  z-index: 1000; /* Between wave2 (994) and wave3 (996) */
+  bottom: 15vh; /* Tweak to place it visually between wave2 and wave3 */
+  left: 10%;    /* Choose desired horizontal position */
+  animation: bob2 5s ease-in-out infinite; /* 8s matches wave2’s duration */
+  transform-origin: bottom;
+}
+
+.floatingObject2 img {
+  width: 60px; /* Adjust as needed */
+  height: auto;
+  z-index: 220000;
+}
+
+/* Keyframes for the bobbing effect */
+@keyframes bob1 {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); } /* Adjust amplitude as needed */
+}
+
+@keyframes bob2 {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); } /* Adjust amplitude as needed */
+}

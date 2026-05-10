@@ -1,0 +1,32 @@
+.wavyline-container{
+    display: flex;
+    align-items: center;
+    column-gap: 1.77vw;
+    justify-content: center;
+}
+.wavyline-text{
+    color: #FFF;
+    text-align: center;
+    font-family: Gabarito;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+@media(max-width: 480px){
+    .wavyline-text{
+        color: #FFF;
+        text-align: center;
+        font-family: Gabarito;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+}

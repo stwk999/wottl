@@ -1,0 +1,45 @@
+.carousel {
+    overflow: hidden;
+    width: 100%; /* Adjust to your desired container width */
+    background: #f5f5f5;
+  }
+  
+  /* The big container that holds all slides (original + duplicate).
+     Must be set to the total width to fit all slides in one row. */
+  .slide-track {
+    display: flex;
+    /* 4 original slides + 4 duplicates = 8 total;
+       each slide is 220px (200 + 20 margin). */
+    width: calc(220px * 8);
+    
+    /* Animate left (negative X) by the width of the *first set* 
+       so that as soon as the first set is off-screen, the second set 
+       is perfectly in position. */
+    animation: scroll 10s linear infinite;
+  }
+  
+  .slide {
+    /* Each slide is 200px wide; we’ll add a 20px margin for spacing. */
+    width: 200px;
+    margin-right: 20px;
+    flex-shrink: 0; /* Prevent shrinking if the container is small */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Optional styling */
+    background: #ccc;
+    border-radius: 5px;
+  }
+  
+  /* We scroll left exactly the width of the first set (4 slides * 220px = 880px).
+     After that distance, the duplicate set is in the same place as the original was. */
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      /* Negative because it slides to the left. */
+      transform: translateX(calc(-220px * 4));
+    }
+  }
+  

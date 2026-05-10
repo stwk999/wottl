@@ -1,0 +1,53 @@
+/* page.module.css */
+.heroBannerContainer {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 10% 10% 10% 10%;
+  background: linear-gradient(180deg, #101B1A 0%, #101B1A 35%);
+  /* animation: fadeIn 1.5s ease-in-out; */
+}
+
+.borderWaveContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0; 
+  position: sticky;
+}
+
+.wavySectionContainer {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-around;
+  margin-top: 200px;
+}
+.landingContainerHidden{
+  display: none
+}
+.landingContainer{
+  display: block;
+}
+.lockedScrollParagraphBg{
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 15vh 0 15vh 0;
+  background: linear-gradient(180deg, #101B1A 0%, #101B1A 35%);
+}
+
+.lockedScrollParagraphPadding{
+  padding: 5rem 0rem;
+}
+
+@media (max-width: 480px) {
+  .lockedScrollParagraphPadding{
+    padding: 2rem 0 0rem 0rem;
+  }
+  .lockedScrollParagraphBg{
+    padding: 15vh 0 10vh 0;
+  }
+}

@@ -1,0 +1,120 @@
+.whatwedo-card-container {
+    position: relative;
+    padding: 3rem 28px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    background: #FCFCFC;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    row-gap: 24px;
+    /* Changed overflow from 'hidden' to 'visible' so content isn't cropped */
+    overflow: visible; 
+    transition: all 0.3s ease;
+}
+
+/* Overlay effect for blur */
+.whatwedo-card-container::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2); /* Light overlay */
+    /* Added the -webkit-backdrop-filter for Safari support */
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+
+    /* These lines help keep the overlay behind the button text. */
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Show blur effect on hover */
+.whatwedo-card-container:hover::after {
+    opacity: 1;
+}
+
+/* "Learn More" Button Container */
+.whatwedo-button-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 10; /* Ensure button is above the blur */
+}
+
+/* Button Styling */
+.whatwedo-services-button {
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    background: #000000; /* Vibrant Button Color */
+    border: none;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+/* Button Hover Effect */
+.whatwedo-services-button:hover {
+    background: #000000;
+}
+
+/* Display Button Clearly Over Blur */
+.whatwedo-card-container:hover .whatwedo-button-container {
+    opacity: 1;
+}
+
+.dark-mode .whatwedo-card-container {
+    background: #191b1b;
+}
+
+.whatwedo-title {
+    color: #1C1C1C;
+    font-family: Gabarito;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%; /* 48px */
+    letter-spacing: -0.48px;
+}
+
+.dark-mode .whatwedo-title {
+    color: #f4f4f4;
+}
+
+.whatwedo-description {
+    color: rgba(28, 28, 28, 0.60);
+    font-family: Gabarito;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 140%; /* 28.342px */
+    letter-spacing: -0.202px;
+}
+
+.dark-mode .whatwedo-description {
+    color: #9c9d9d;
+}
+
+.whatwedo-icon-wrapper {
+    background: #CE523A;
+    width: fit-content;
+    padding: 13.857px;
+    border-radius: 10.888px;
+}
+
+.whatwedo-card-arrow-container {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}

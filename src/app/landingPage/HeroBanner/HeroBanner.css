@@ -1,0 +1,222 @@
+/* Hero Banner Container */
+.hero-background {
+    background-image: url('/landing.png');
+}
+
+.hero-background-without-logo {
+    background-image: url('/landingNoLogo.png');
+}
+
+.dark-mode .hero-background-without-logo{
+    background-image: url('/landingNoLogo-dark.png');
+}
+
+.dark-mode .hero-background{
+    background-image: url('/landingNoLogo-dark.png');
+}
+.hero-banner-container {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 74%;
+    padding-top: 200px;
+    padding-left: 175px;
+}
+
+/* Hero Banner Header */
+.hero-banner-header {
+    font-family: Gabarito;
+    font-size: 80px;
+    font-weight: 500;
+    line-height: 88px;
+    letter-spacing: -0.01em;
+    text-align: left;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    color: #202020;
+    animation: slideInFromLeft 1.2s ease-out;
+}
+
+.dark-mode .hero-banner-header{
+    color: #F4F4F4;
+}
+
+/* Hero Banner Body */
+.hero-banner-body {
+    font-family: Gabarito;
+    font-size: 80px;
+    font-weight: 500;
+    line-height: 88px;
+    letter-spacing: -0.01em;
+    text-align: left;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    background: linear-gradient(90deg, #17565A 0%, #32B7C0 100%);
+    background-clip: text;
+    color: transparent;
+    animation: fadeInUp 1.5s ease-in-out;
+}
+
+.dark-mode .hero-banner-body {
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    background: linear-gradient(90deg, #38b2ad 0%, #99e3e0 100%);
+    background-clip: text;
+    color: transparent;
+}
+
+/* Hero Banner Description */
+.hero-banner-description {
+    font-family: Gabarito;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 33.6px;
+    letter-spacing: -0.01em;
+    text-align: left;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    margin-top: 0.5rem;
+    animation: fadeInUp 2s ease-in-out;
+}
+
+.wave-adjust {
+    position: relative;
+    top: 50px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablet (max-width: 1024px) */
+@media (max-width: 1024px) {
+    .hero-banner-container {
+        height: 120vh;
+        padding-top: 150px;
+        padding-left: 50px;
+    }
+
+    .hero-banner-header, .hero-banner-body {
+        font-size: 60px;
+        line-height: 70px;
+    }
+
+    .hero-banner-description {
+        font-size: 20px;
+        line-height: 30px;
+    }
+}
+
+/* ✅ Mobile (max-width: 768px) - Center Lighthouse in Mobile View */
+@media (max-width: 768px) {
+    .hero-background,
+    .hero-background-without-logo {
+        background-size: cover;
+        background-position: 73% center; /* Shifts the background to center the lighthouse */
+        background-repeat: no-repeat;
+    }
+
+    .hero-banner-container {
+        height: 70vh;
+        padding-top: 140px;
+        padding-left: 20px;
+        padding-right: 20px;
+        box-sizing: border-box;
+    }
+
+    .hero-banner-header, .hero-banner-body {
+        font-size: 36px;
+        line-height: 44px;
+    }
+
+    .hero-banner-description {
+        font-size: 16px;
+        line-height: 24px;
+        width: 69%;
+    }
+}
+
+/* ✅ Tablets (768px to 1024px) - Center Lighthouse for Tablets */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .hero-background,
+    .hero-background-without-logo {
+        background-size: cover;
+        background-position: 70% center; /* Adjusted to center lighthouse on tablets */
+        background-repeat: no-repeat;
+    }
+
+    .hero-banner-container {
+        height: 80vh;
+        padding-top: 360px;
+        padding-left: 40px;
+        padding-right: 40px;
+        box-sizing: border-box;
+    }
+
+    .hero-banner-header, .hero-banner-body {
+        font-size: 48px;
+        line-height: 56px;
+    }
+
+    .hero-banner-description {
+        font-size: 18px;
+        line-height: 26px;
+        width: 69%;
+    }
+}
+
+@media(max-width: 480px) {
+    .hero-banner-container {
+        height: 80vh;
+        /* padding-top: 360px; */
+        padding-left: 40px;
+        padding-right: 40px;
+        box-sizing: border-box;
+    }
+    .hero-banner-header{
+        font-size: 26px;
+        white-space: nowrap;
+        line-height: 36px;
+    }
+    .hero-banner-body{
+        font-size: 26px;
+        line-height: 36px;
+
+    }
+    .hero-banner-description{
+        width: 85%;
+    }
+
+    }

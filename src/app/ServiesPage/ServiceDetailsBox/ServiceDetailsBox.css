@@ -1,0 +1,117 @@
+.serviceDetailsBoxContainer {
+    display: flex;
+    padding: 48.457px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    border-radius: 26.092px;
+    background: #f1f1f1;
+    /* Use a single width in the base rule. Let media queries overwrite as needed. */
+    width: 36.4vw;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .dark-mode .serviceDetailsBoxContainer {
+    background: #191b1a;
+  }
+  
+  .serviceDetailsBoxTitle {
+    color: #000;
+    font-family: Gabarito;
+    font-size: 40px;
+    font-weight: 600;
+    word-wrap: break-word;
+  }
+  
+  .dark-mode .serviceDetailsBoxTitle {
+    color: #f4f4f4;
+  }
+  
+  .serviceDetailsList {
+    display: flex;
+    padding-top: 29.819px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+    align-self: stretch;
+  }
+  
+  .serviceDetails {
+    display: flex;
+    align-items: center;
+    gap: 14.91px;
+  }
+  
+  .lightningIcon {
+    width: 26.69px;
+    height: 33.48px;
+  }
+  
+  .serviceDetailsText {
+    color: #000;
+    font-family: Gabarito, sans-serif;
+    font-size: 23px;
+    font-weight: 400;
+    word-wrap: break-word;
+  }
+  
+  .dark-mode .serviceDetailsText {
+    color: #f4f4f4;
+  }
+  
+  /* ============= MEDIA QUERIES ============= */
+  @media (max-width: 1440px) {
+    .serviceDetailsBoxContainer {
+      width: 40vw;
+      padding: 40px;
+    }
+    .serviceDetailsBoxTitle {
+      font-size: 48px;
+    }
+    .serviceDetailsText {
+      font-size: 30px;
+    }
+  }
+  
+  @media (max-width: 1024px) {
+    .serviceDetailsBoxContainer {
+      width: 60vw;
+      padding: 30px;
+    }
+    .serviceDetailsBoxTitle {
+      font-size: 40px;
+    }
+    .serviceDetailsText {
+      font-size: 26px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .serviceDetailsBoxContainer {
+      width: 80vw;
+      padding: 20px;
+    }
+    .serviceDetailsBoxTitle {
+      font-size: 32px;
+    }
+    .serviceDetailsText {
+      font-size: 22px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .serviceDetailsBoxContainer {
+      width: 90vw;
+      padding: 15px;
+      gap: 20px;
+    }
+    .serviceDetailsBoxTitle {
+      font-size: 28px;
+      text-align: center;
+    }
+    .serviceDetailsText {
+      font-size: 18px;
+    }
+  }
+  

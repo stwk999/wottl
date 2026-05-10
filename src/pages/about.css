@@ -1,0 +1,482 @@
+@font-face {
+  font-family: 'Gabarito';
+  src: url('/fonts/Gabarito-VariableFont_wght.ttf') format('truetype');
+  /* 
+    If it's a variable font covering weights from 100 to 900,
+    you can specify: 
+    font-weight: 100 900;
+  */
+  font-weight: 100 900;
+  font-style: normal; 
+  font-display: swap; /* or optional-block/fallback per your preference */
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+}
+.heroSection{
+  height: 100vh;
+}
+.dark-mode .heroSection{
+  background: #121212;
+}
+/* ------------------------------------- */
+/* about.svg + Crown Overlay (Optional)  */
+/* ------------------------------------- */
+.aboutSVGWrapper {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.aboutSVG {
+  width: 100%;
+  height: auto;
+}
+
+.crownOverlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-54%, -50%);
+  height: auto;
+  z-index: 1;
+}
+
+.waveSection {
+  position: relative;
+  width: 100%;
+}
+
+/* -------------------------- */
+/* TIMELINE SECTION           */
+/* -------------------------- */
+.timelineSection {
+  background-color: #101B1A;
+  padding: 100px 4px;
+  text-align: center;
+  width: 100%;
+}
+
+.timelineIntro {
+  margin-bottom: 40px;
+}
+
+/* Triangles image area */
+.timelineTriangles {
+  margin-bottom: 40px;
+}
+.timelineTriangles img {
+  width: 150px;
+  height: auto;
+}
+
+/* The timeline wrapper */
+.timelineWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Each timeline item container with transitions */
+.timeLineItemContainer {
+  display: flex;
+  flex-direction: row;
+  width: 62.35vw;
+  column-gap: 3.33vw;
+  transition: all 0.4s ease;
+}
+
+.timelineItemDate,
+.timeline-date-line,
+.timeline-item-title,
+.timeline-item-description {
+  transition: color 0.8s ease, background-color 0.8s ease, opacity 0.8s ease,
+              box-shadow 0.8s ease, text-shadow 0.8s ease;
+}
+
+.timelineItemDate {
+  color: rgba(181, 242, 239, 0.40);
+  font-family: Gabarito;
+  font-size: 80px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: -0.8px;
+  margin-top: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Wrap the date text in its own block */
+.dateText {
+  display: block;
+}
+
+/* The vertical line between date & content */
+.timeline-date-line {
+  position: relative;
+  height: 100%;
+  width: 1px;
+  background: #B5F2EF;
+}
+
+.timelineEventContainer {
+  position: relative;
+  margin-bottom: 80px;
+  width: 46vw;
+  height: 42.68vh;
+}
+
+/* Leaves behind each event */
+.leaves {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.leaves img {
+  height: auto;
+  opacity: 0.8;
+}
+
+/* The timeline item itself */
+.timelineItem {
+  position: relative;
+  z-index: 2;
+  margin-top: 100px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(50px);
+  padding: 20px;
+  border-radius: 10px;
+  width: 95%;
+}
+
+/* The content inside each timeline item */
+.content {
+  font-family: Gabarito;
+  color: rgba(181, 242, 239, 0.40);
+  display: flex;
+  flex-direction: column;
+  row-gap: 1.3rem;
+}
+
+.timeline-item-title {
+  color: rgba(181, 242, 239, 0.40);
+  font-size: 32px;
+}
+
+.timeline-item-description {
+  /* Additional styling if needed */
+}
+
+/* -------------------------- */
+/* ACTIVE STATE FOR CENTERED ITEM */
+/* -------------------------- */
+.timeLineItemContainer.active .timelineItemDate {
+  color: #b4f3ef !important;
+  text-shadow: 0 0 4px #b4f3ef, 0 0 10px #b4f3ef;
+}
+
+.timeLineItemContainer.active .timeline-date-line {
+  background: #b4f3ef !important;
+  box-shadow: 0 0 4px #b4f3ef, 0 0 10px #b4f3ef;
+}
+
+.timeLineItemContainer.active .timeline-item-title,
+.timeLineItemContainer.active .timeline-item-description {
+  color: #b4f3ef !important;
+}
+
+/* -------------------------- */
+/* MOBILE VIEW (New Feature)  */
+/* -------------------------- */
+@media (max-width: 768px) {
+  .timelineWrapper {
+    max-width: 100%;
+    padding: 0 20px;
+  }
+  .leaves img {
+    height: auto;
+    opacity: 0;
+  }
+  .timeLineItemContainer {
+    flex-direction: column;
+    align-items: center;
+    width: 90vw;
+  }
+
+  .timelineItemDate {
+    font-size: 28px;
+    color: #B5F2EF;
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .timelineEventContainer {
+    width: 90%;
+    height: auto;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(8, 8, 8, 0.07);
+    border: 2px solid rgba(195, 255, 250, 0.7);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+  }
+
+  .timelineItem {
+    background: transparent;
+    backdrop-filter: none;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .timeline-item-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #B5F2EF;
+  }
+
+  .timeline-item-description {
+    font-size: 16px;
+    color: rgba(181, 242, 239, 0.65);
+    line-height: 1.6;
+  }
+
+  .timeline-date-line {
+    display: none;
+  }
+
+  .leaves{
+    display: block;
+  }
+}
+
+/* -------------------------- */
+/* TEAM SECTION               */
+/* -------------------------- */
+.teamSection {
+  text-align: center;
+  background-color: #f8f8f8;
+  margin-bottom: 20vh;
+}
+
+.dark-mode .teamSection{
+  background-color: #121212;
+}
+
+.teamBorderWave {
+  width: 100%;
+  height: auto;
+  margin-bottom: 40px;
+  margin-top: -5px;
+}
+
+.teamIntro {
+  margin-bottom: 40px;
+}
+
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  justify-items: center;
+  margin-top: 30px;
+  padding: 0 50px;
+}
+
+.teamCard {
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 20px;
+  overflow: hidden;
+  width: 320px;
+  height: 380px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s ease-in-out;
+  padding: 20px;
+}
+
+.dark-mode .teamCard{
+  background: #191b1a;
+  border: none;
+}
+.teamCard:hover {
+  background-color: #fff0ed;
+}
+.teamImage {
+  height: 70%;
+  background-color: #f3e6e1;
+  border-radius: 15px;
+  object-fit: cover;
+  width: 100%;
+}
+.teamInfo h3 {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0;
+  color: #000000;
+}
+
+.dark-mode .teamInfo h3 {
+  color: #d9d9d9;
+}
+.teamInfo p {
+  font-size: 14px;
+  color: #666666;
+  margin-top: 5px;
+}
+
+.dark-mode .teamInfo p{
+  color: #7b7d7c;
+}
+.linkContainer {
+  margin-top: 10px;
+}
+.linkedInIcon {
+  display: inline-block;
+  background: #575757;
+  color: #ffffff;
+  font-weight: bold;
+  padding: 5px 8px;
+  border-radius: 3px;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background 0.3s ease;
+}
+.linkedInIcon:hover {
+  background: #1d2ec2;
+}
+
+/* -------------------------- */
+/* FOUNDER SECTION            */
+/* -------------------------- */
+.founderMessage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 60px;
+  gap: 50px;
+  min-height: 50vh;
+  padding: 199px 1px;
+}
+.founderImage img {
+  height: 30vh;
+  border-radius: 50% 50% 0% 0%;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+.messageContent {
+  max-width: 800px;
+  text-align: left;
+  font-family: 'Arial', sans-serif;
+}
+.messageContent p {
+  font-size: 16px;
+  color: #333;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.dark-mode .messageContent p{
+  color: #b0b0b0;
+}
+
+/* -------------------------- */
+/* FIXED DOT (New)            */
+/* -------------------------- */
+.fixedDot {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #b4f3ef;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  box-shadow: 0 0 4px #b4f3ef, 0 0 10px #b4f3ef;
+}
+
+/* -------------------------- */
+/* RESPONSIVE DESIGN          */
+/* -------------------------- */
+@media (max-width: 1024px) {
+  .teamGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .founderMessage {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .teamGrid {
+    grid-template-columns: 1fr;
+  }
+  .timelineEventContainer {
+    margin-bottom: 60px;
+  }
+  .leaves img {
+    width: 250px;
+    display: block;
+  }
+  .timelineItem {
+    margin-top: 80px;
+  }
+  .date {
+    font-size: 1.4rem;
+  }
+  .content h3 {
+    font-size: 1.4rem;
+  }
+  .crownOverlay {
+    width: 400px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .teamCard {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+  }
+  .founderImage img {
+    height: 20vh;
+  }
+  .messageContent {
+    max-width: 95%;
+  }
+  .timelineItem {
+    padding: 15px;
+    margin-top: 0;
+  }
+  .date {
+    font-size: 1.2rem;
+  }
+  .content h3 {
+    font-size: 1.2rem;
+  }
+  .content p {
+    font-size: 0.95rem;
+  }
+  .crownOverlay {
+    width: 300px;
+  }
+}

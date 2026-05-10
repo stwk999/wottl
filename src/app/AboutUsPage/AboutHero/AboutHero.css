@@ -1,0 +1,196 @@
+
+/* Hero Banner Container */
+
+.hero-banner-container {
+    background-image: url('/abt.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 78%;
+}
+
+.dark-mode .hero-banner-container {
+    background-image: url('/about-dark.png') !important;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+/* Hero Banner Header */
+.hero-banner-header {
+    font-family: Gabarito;
+    font-size: 80px;
+    font-weight: 500;
+    line-height: 88px;
+    letter-spacing: -0.01em;
+    text-align: left;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    color: #202020;
+    animation: slideInFromLeft 1.2s ease-out;
+}
+
+/* Hero Banner Body */
+.hero-banner-body {
+    font-family: Gabarito;
+    font-size: 80px;
+    font-weight: 500;
+    line-height: 88px;
+    letter-spacing: -0.01em;
+    text-align: left;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    background: linear-gradient(90deg, #17565A 0%, #32B7C0 100%);
+    background-clip: text;
+    color: transparent;
+    animation: fadeInUp 1.5s ease-in-out;
+}
+
+/* Hero Banner Description */
+.hero-banner-description {
+    font-family: Gabarito;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 33.6px;
+    letter-spacing: -0.01em;
+    text-align: left;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    margin-top: 3rem;
+    animation: fadeInUp 1.8s ease-in-out;
+}
+
+.hero-banner-description {
+    font-family: Gabarito;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 33.6px;
+    letter-spacing: -0.01em;
+    text-align: left;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+    margin-top: 0.5rem;
+    animation: fadeInUp 2s ease-in-out;
+}
+
+.wave-adjust {
+    position: relative;
+    top: 50px;
+}
+.crownOverlay{
+    display: inline;
+}
+.crownOverlay-dark{
+    display: none;
+    width: 60%;
+}
+.dark-mode .crownOverlay{
+    display: none;
+}
+.dark-mode .crownOverlay-dark{
+    display: inline;
+}
+
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablet (max-width: 1024px) */
+@media (max-width: 1024px) {
+    .hero-banner-container {
+        height: 60vh; /* Reduce height */
+        padding-top: 150px;
+        padding-left: 50px; /* Reduce left padding */
+    }
+
+    .hero-banner-header, .hero-banner-body {
+        font-size: 60px; /* Adjust font size */
+        line-height: 70px;
+    }
+
+    .hero-banner-description {
+        font-size: 20px;
+        line-height: 30px;
+    }
+}
+@media (max-width: 768px) {
+    .hero-banner-container{
+        background-size: cover;
+        background-position: 63% center; /* Shifts the background to center the lighthouse */
+        background-repeat: no-repeat;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-banner-container{
+        background-size: contain;
+        background-position: 63% bottom; /* Shifts the background to center the lighthouse */
+        background-repeat: no-repeat;
+        background-image: url('/about-mobile.png');
+    }
+    .dark-mode .hero-banner-container{
+        background-size: contain;
+        background-position: 63% bottom; /* Shifts the background to center the lighthouse */
+        background-repeat: no-repeat;
+        background-image: url('/about-mobile-dark.png') !important;
+    }
+    .crownOverlay{
+        margin-bottom: 1rem;
+        margin-right: 0.5rem;
+        top: 50%;
+    }
+    .crownOverlay-dark{
+        position: relative;
+        margin-bottom: 1rem;
+        margin-right: 0.5rem;
+        top: 150%;
+        left: 5%;
+    }
+}
+
+.hero-text-about-page{
+    display: inline;
+  }
+.hero-text-about-page-dark{
+    display: none;
+  }
+.dark-mode .hero-text-about-page{
+    display: none;
+  }
+.dark-mode .hero-text-about-page-dark{
+    display: inline;
+  }

@@ -1,0 +1,45 @@
+.paragraph {
+    font-size: 40px;
+    max-width: 1280px;
+    padding: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    line-height: 1.3; // Slightly increased for readability
+    color: #b5f2ef;   // Default text color (if needed)
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* Each word is relatively positioned so the shadow letter can sit underneath */
+  .word {
+    margin-right: 12px;
+    margin-top: 12px;
+    position: relative;
+  }
+  
+  /* Wrap each character in a container for the shadow + revealed states */
+  .characterWrapper {
+    position: relative;
+  }
+  
+  /* The shadow character: low opacity or tinted color */
+  .shadow {
+    position: absolute;
+    color: #b5f2ef4d;  // Lighter version
+  }
+  
+  /* The revealed character: fully visible color */
+  .revealed {
+    color: #b5f2ef;
+  }
+  @media (max-width: 480px) {
+    .paragraph{
+        font-size: 20px !important;
+    }
+    .word {
+      margin-right: 2px;
+      margin-top: 12px;
+      position: relative;
+    }
+  }
